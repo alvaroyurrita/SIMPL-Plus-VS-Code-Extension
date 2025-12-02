@@ -41,7 +41,7 @@
     "vscode": "^1.104.0"
   },
   "vsce": {
-    "baseImagesUrl": "https://github.com/alvaroyurrita/SIMPL-Plus-VS-Code-Extension/raw/master/readmeImages/autoformat-brace-line.gif"
+    "baseImagesUrl": "https://github.com/alvaroyurrita/SIMPL-Plus-VS-Code-Extension/raw/master"
   },
   "categories": [
     "Programming Languages",
