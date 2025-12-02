@@ -44,10 +44,10 @@ export class SimplPlusFormattingProvider
 
     private async provideEdits(document: TextDocument, _options?: RangeFormattingOptions): Promise<TextEdit[]> {
         let options: SimplPlusFormatter.SimplPlusBracketFormattingOptions = {
-            indentSize: workspace.getConfiguration("crestron-splus").indentSize,
-            insertSpaces: workspace.getConfiguration("crestron-splus").insertSpaces,
-            openBraceOnNewLine: workspace.getConfiguration("crestron-splus").braceLine,
-            keyWordCase: workspace.getConfiguration("crestron-splus").keywordCase,
+            indentSize: workspace.getConfiguration("simpl-plus").indentSize,
+            insertSpaces: workspace.getConfiguration("simpl-plus").insertSpaces,
+            openBraceOnNewLine: workspace.getConfiguration("simpl-plus").braceLine,
+            keyWordCase: workspace.getConfiguration("simpl-plus").keywordCase,
         };
 
         let outputText = SimplPlusFormatter.formatCode(document.getText(), options);

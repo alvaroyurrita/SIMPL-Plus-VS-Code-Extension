@@ -1,24 +1,47 @@
 {
-  "name": "crestron-splus",
-  "displayName": "Crestron SIMPL+",
-  "description": "Syntax highlighting, formatting, build tasks.",
-  "version": "1.1.0",
-  "publisher": "sentry07",
-  "icon": "icons/crestron.png",
+  "name": "simpl-plus",
+  "displayName": "SIMPL+",
+  "description": "Crestron SIMPL+ language support including syntax highlighting, auto formatting, intellisense and hover over help.",
+  "version": "1.0.0",
+  "publisher": "AlvaroYurrita",
+  "icon": "icons/simpl+Icon.png",
+  "contributors": [
+    {
+      "name": "Alvaro Yurrita",
+      "url": "https://github.com/alvaroyurrita"
+    },
+    {
+      "name": "Eric Walters",
+      "url": "https://github.com/sentry07"
+    },
+    {
+      "name": "Upset Ducks",
+      "url": "https://github.com/Duck1776"
+    },
+    {
+      "name": "Troy Garner",
+      "url": "https://github.com/bitm0de"
+    },
+    {
+      "name": "Scott Pidzarko",
+      "url": "https://github.com/scottpidzarko"
+    }
+  ],
+  "author": "Alvaro Yurrita (https://github.com/alvaroyurrita)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sentry07/vscode-crestron-splus.git"
+    "url": "https://github.com/alvaroyurrita/SIMPL-Plus-VS-Code-Extension.git"
   },
-  "homepage": "https://github.com/sentry07/vscode-crestron-splus/raw/master/README.md",
+  "homepage": "https://github.com/alvaroyurrita/SIMPL-Plus-VS-Code-Extension/raw/master/README.md",
   "bugs": {
-    "url": "https://github.com/sentry07/vscode-crestron-splus/issues"
+    "url": "https://github.com/alvaroyurrita/SIMPL-Plus-VS-Code-Extension/issues"
   },
   "license": "GPL-3.0",
   "engines": {
     "vscode": "^1.104.0"
   },
   "vsce": {
-    "baseImagesUrl": "https://github.com/sentry07/vscode-crestron-splus/raw/master/readmeImages/autoformat-brace-line.gif"
+    "baseImagesUrl": "https://github.com/alvaroyurrita/SIMPL-Plus-VS-Code-Extension/raw/master/readmeImages/autoformat-brace-line.gif"
   },
   "categories": [
     "Programming Languages",
@@ -30,27 +53,27 @@
   "contributes": {
     "commands": [
       {
-        "command": "crestron-splus.localHelp",
+        "command": "simpl-plus.localHelp",
         "title": "SIMPL+: Open S+ Help Reference"
       },
       {
-        "command": "crestron-splus.webHelp",
+        "command": "simpl-plus.webHelp",
         "title": "SIMPL+: Open S+ Online Reference"
       },
       {
-        "command": "crestron-splus.build",
+        "command": "simpl-plus.build",
         "title": "SIMPL+: Build SIMPL+ Project"
       },
       {
-        "command": "crestron-splus.insertCategory",
+        "command": "simpl-plus.insertCategory",
         "title": "SIMPL+: Insert #Category..."
       },
       {
-        "command": "crestron-splus.openApis",
+        "command": "simpl-plus.openApis",
         "title": "SIMPL+: Open all project related API files"
       },
       {
-        "command": "crestron-splus.openLibraries",
+        "command": "simpl-plus.openLibraries",
         "title": "SIMPL+: Open all project related library files"
       }
     ],
@@ -58,7 +81,7 @@
       {
         "title": "SIMPL+",
         "properties": {
-          "crestron-splus.simplDirectory": {
+          "simpl-plus.simplDirectory": {
             "type": "string",
             "default": "C:\\Program Files (x86)\\Crestron\\Simpl",
             "description": "Location of the Crestron SIMPL Directory."
@@ -68,17 +91,17 @@
       {
         "title": "Compilation",
         "properties": {
-          "crestron-splus.enable2series": {
+          "simpl-plus.enable2series": {
             "type": "boolean",
             "default": false,
             "description": "Enables Series 2 build target for new or unknown SIMPL+ files"
           },
-          "crestron-splus.enable3series": {
+          "simpl-plus.enable3series": {
             "type": "boolean",
             "default": true,
             "description": "Enables Series 3 build target for new or unknown SIMPL+ files"
           },
-          "crestron-splus.enable4series": {
+          "simpl-plus.enable4series": {
             "type": "boolean",
             "default": true,
             "description": "Enables Series 4 build target for new or unknown SIMPL+ files"
@@ -88,7 +111,7 @@
       {
         "title": "Formatting",
         "properties": {
-          "crestron-splus.keywordCase": {
+          "simpl-plus.keywordCase": {
             "type": "string",
             "enum": [
               "lowercase",
@@ -105,17 +128,17 @@
             "default": "Unchanged",
             "description": "Case used when performing autoformat of built-in keywords, statements, etc "
           },
-          "crestron-splus.braceLine": {
+          "simpl-plus.braceLine": {
             "type": "boolean",
             "default": false,
             "description": "If enable it will add a new line before every opening curly bracket.  If not, it will move it to the end of the previous line"
           },
-          "crestron-splus.indentSize": {
+          "simpl-plus.indentSize": {
             "type": "number",
             "default": 4,
             "description": "Number of spaces to use for each indentation level during autoformat when insertSpaces is true. Defaults to 4."
           },
-          "crestron-splus.insertSpaces": {
+          "simpl-plus.insertSpaces": {
             "type": "boolean",
             "default": false,
             "description": "If enabled, insert spaces when autoformatting.  If disabled, use tabs. Defaults to false."
@@ -126,57 +149,57 @@
     "menus": {
       "editor/context": [
         {
-          "command": "crestron-splus.build",
+          "command": "simpl-plus.build",
           "group": "navigation@1",
-          "when": "resourceLangId == crestron-splus"
+          "when": "resourceLangId == simpl-plus"
         },
         {
-          "command": "crestron-splus.localHelp",
+          "command": "simpl-plus.localHelp",
           "group": "navigation@2",
-          "when": "resourceLangId == crestron-splus"
+          "when": "resourceLangId == simpl-plus"
         },
         {
-          "command": "crestron-splus.webHelp",
+          "command": "simpl-plus.webHelp",
           "group": "navigation@3",
-          "when": "resourceLangId == crestron-splus"
+          "when": "resourceLangId == simpl-plus"
         },
         {
-          "command": "crestron-splus.insertCategory",
+          "command": "simpl-plus.insertCategory",
           "group": "navigation@4",
-          "when": "resourceLangId == crestron-splus"
+          "when": "resourceLangId == simpl-plus"
         },
         {
-          "command": "crestron-splus.openApis",
+          "command": "simpl-plus.openApis",
           "group": "navigation@5",
-          "when": "resourceLangId == crestron-splus && crestron-splus:hasApis"
+          "when": "resourceLangId == simpl-plus && simpl-plus:hasApis"
         },
         {
-          "command": "crestron-splus.openLibraries",
+          "command": "simpl-plus.openLibraries",
           "group": "navigation@6",
-          "when": "resourceLangId == crestron-splus && crestron-splus:hasLibraries"
+          "when": "resourceLangId == simpl-plus && simpl-plus:hasLibraries"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "crestron-splus.localHelp",
+        "command": "simpl-plus.localHelp",
         "key": "ctrl+shift+f1",
-        "when": "resourceLangId == crestron-splus"
+        "when": "resourceLangId == simpl-plus"
       },
       {
-        "command": "crestron-splus.webHelp",
+        "command": "simpl-plus.webHelp",
         "key": "ctrl+shift+f2",
-        "when": "resourceLangId == crestron-splus"
+        "when": "resourceLangId == simpl-plus"
       },
       {
-        "command": "crestron-splus.build",
+        "command": "simpl-plus.build",
         "key": "F12",
-        "when": "resourceLangId == crestron-splus"
+        "when": "resourceLangId == simpl-plus"
       },
       {
-        "command": "crestron-splus.rebuild",
+        "command": "simpl-plus.rebuild",
         "key": "shift+F12",
-        "when": "resourceLangId == crestron-splus"
+        "when": "resourceLangId == simpl-plus"
       }
     ],
     "languages": [
@@ -184,7 +207,7 @@
         "aliases": [
           "SIMPL+"
         ],
-        "id": "crestron-splus",
+        "id": "simpl-plus",
         "extensions": [
           ".usp",
           ".usl",
@@ -237,9 +260,9 @@
     },
     "grammars": [
       {
-        "language": "crestron-splus",
-        "scopeName": "source.crestron-splus",
-        "path": "./syntaxes/crestron-splus.tmLanguage.json"
+        "language": "simpl-plus",
+        "scopeName": "source.simpl-plus",
+        "path": "./syntaxes/simpl-plus.tmLanguage.json"
       },
       {
         "language": "simpl-sharp-api",
@@ -249,13 +272,13 @@
     ],
     "snippets": [
       {
-        "language": "crestron-splus",
+        "language": "simpl-plus",
         "path": "./snippets/snippets.json"
       }
     ],
     "taskDefinitions": [
       {
-        "type": "crestron-splus",
+        "type": "simpl-plus",
         "properties": {
           "buildTypes": {
             "type": "array",
@@ -279,7 +302,7 @@
     "problemMatchers": [
       {
         "name": "SIMPL+",
-        "owner": "crestron-splus",
+        "owner": "simpl-plus",
         "fileLocation": [
           "absolute"
         ],
@@ -293,7 +316,7 @@
       }
     ],
     "configurationDefaults": {
-      "[crestron-splus]": {
+      "[simpl-plus]": {
         "editor.wordBasedSuggestions": "currentDocument",
         "editor.suggest.snippetsPreventQuickSuggestions": false,
         "editor.quickSuggestions": {
@@ -306,7 +329,7 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile && npm run bundle",
+    "build": "npm run compile && npm run bundle",
     "compile": "tsc -p ./",
     "compileWatch": "tsc -p . -w --outDir out",
     "bundle": "webpack --mode production",
@@ -317,7 +340,7 @@
     "test": "vscode-test",
     "test-with-coverage": "vscode-test  --coverage ",
     "yaml2json-watch": "yaml2json syntaxes --save --pretty --recursive --watch",
-    "puml-to-svg": "java -jar \"C:\\ProgramData\\chocolatey\\lib\\plantuml\\tools\\plantuml.jar\"  \".\\UML\\csharp-syntax-mindmap\\*.puml\" \".\\UML\\crestron-splus-syntax-mindmap\\*.puml\" -svg"
+    "puml-to-svg": "java -jar \"C:\\ProgramData\\chocolatey\\lib\\plantuml\\tools\\plantuml.jar\"  \".\\UML\\csharp-syntax-mindmap\\*.puml\" \".\\UML\\simpl-plus-syntax-mindmap\\*.puml\" -svg"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
@@ -328,7 +351,7 @@
     "@typescript-eslint/parser": "^8.42.0",
     "@vscode/test-cli": "^0.0.12",
     "@vscode/test-electron": "^2.5.2",
-    "@vscode/vsce": "^3.7.0",
+    "@vscode/vsce": "^3.7.1",
     "eslint": "^9.35.0",
     "sinon": "^21.0.0",
     "ts-loader": "^9.5.4",
@@ -338,7 +361,7 @@
     "yamljs": "^0.3.0"
   },
   "__metadata": {
-    "id": "sentry07.crestron-splus",
+    "id": "AlvaroYurrita.simpl-plus",
     "publisherId": "sentry07",
     "publisherDisplayName": "Eric Walters"
   },

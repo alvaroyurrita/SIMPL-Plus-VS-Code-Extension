@@ -1,7 +1,9 @@
+# Crestron's SIMPL+ VS Code Language Extension
+
 This is a language package for programming Crestron SIMPL+ module. It features:
 *  Complete language syntax highlighting for SIMPL+ files and API files
 *  Document formatting with
-    *   Indentation
+    *   Indentation (Tabs or Spaces (Configurable))
     *   [Brace Line ( {} ) formatting](#brace-line)
         *   Same Line as block name
         *   New line under block name
@@ -63,7 +65,7 @@ Modify the tasks.json file to include 1 or many files.  The json file schema is 
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "crestron-splus",
+			"type": "simpl-plus",
 			"buildTypes": [
 				"Series4"
 			],
@@ -79,13 +81,13 @@ Modify the tasks.json file to include 1 or many files.  The json file schema is 
 				"kind": "build",
 				"isDefault": true
 			},
-			"label": "crestron-splus: Compile 4 Series"
+			"label": "simpl-plus: Compile 4 Series"
 		}
 	]
 }
 ```
 
-* `type`: must always be `crestron-splus`
+* `type`: must always be `simpl-plus`
 * `buildTypes`: Array of build targets to build the file with.  Options are `Series2`, `Series3`, and `Series4`
 * `files`: Array of files to build, just the file name, not the full path
 * `directory`: The directory where the file is located
@@ -101,7 +103,7 @@ A json file like this:
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "crestron-splus",
+			"type": "simpl-plus",
 			"buildTypes": [
 				"Series3"
 			],
@@ -117,10 +119,10 @@ A json file like this:
 				"kind": "build",
 				"isDefault": true
 			},
-			"label": "crestron-splus: Will build my series 3 document"
+			"label": "simpl-plus: Will build my series 3 document"
 		},
 		{
-			"type": "crestron-splus",
+			"type": "simpl-plus",
 			"buildTypes": [
 				"Series4"
 			],
@@ -137,7 +139,7 @@ A json file like this:
 				"kind": "build",
 				"isDefault": true
 			},
-			"label": "crestron-splus: Will Build 2 of my series 4 documents"
+			"label": "simpl-plus: Will Build 2 of my series 4 documents"
 		}
 	]
 }
@@ -201,23 +203,23 @@ The extension is also aware of referenced SIMPL+ libraries and will suggest func
 
 This extension contributes the following commands:
 
-* `crestron-splus.localHelp`: Opens the local SIMPL+ help reference file
-* `crestron-splus.webHelp`: Opens the online SIMPL+ help reference page
-* `crestron-splus.build`: Builds the current SIMPL+ file
-* `crestron-splus.insertCategory`: Inserts a SIMPL+ category at the beginning of the file
-* `crestron-splus.openApis`: Open all project related API files
-* `crestron-splus.openLibraries`: Open all project related library files
+* `simpl-plus.localHelp`: Opens the local SIMPL+ help reference file
+* `simpl-plus.webHelp`: Opens the online SIMPL+ help reference page
+* `simpl-plus.build`: Builds the current SIMPL+ file
+* `simpl-plus.insertCategory`: Inserts a SIMPL+ category at the beginning of the file
+* `simpl-plus.openApis`: Open all project related API files
+* `simpl-plus.openLibraries`: Open all project related library files
 
 ## Extension Settings
 
 This extension contributes the following settings:
 
-* `crestron-splus.enable2series`: Enables Series 2 build target for new or unknown SIMPL+ files. Default is false.
-* `crestron-splus.enable3series`: Enables Series 3 build target for new or unknown SIMPL+ files. Default is true.
-* `crestron-splus.enable4series`: Enables Series 4 build target for new or unknown SIMPL+ files. Default is true.
-* `crestron-splus.simplDirectory`: Location of the Crestron SIMPL Directory. Default is `C:\Program Files (x86)\Crestron\Simpl`
-* `crestron-splus.keywordCase`: Case used when performing autoformat of built-in keywords, statements, etc. Default is `Unchanged`
-* `crestron-splus.braceLine`: If enable it will add a new line before every opening curly bracket.  If not, it will move it to the end of the previous line. Default is false
+* `simpl-plus.enable2series`: Enables Series 2 build target for new or unknown SIMPL+ files. Default is false.
+* `simpl-plus.enable3series`: Enables Series 3 build target for new or unknown SIMPL+ files. Default is true.
+* `simpl-plus.enable4series`: Enables Series 4 build target for new or unknown SIMPL+ files. Default is true.
+* `simpl-plus.simplDirectory`: Location of the Crestron SIMPL Directory. Default is `C:\Program Files (x86)\Crestron\Simpl`
+* `simpl-plus.keywordCase`: Case used when performing autoformat of built-in keywords, statements, etc. Default is `Unchanged`
+* `simpl-plus.braceLine`: If enable it will add a new line before every opening curly bracket.  If not, it will move it to the end of the previous line. Default is false
 
 ## Keybindings and Menus
 
@@ -227,3 +229,23 @@ All commands are added to the right click context menu of the editor tab, and th
 * `ctrl+shift+F2`: Opens the online SIMPL+ help reference page
 * `F12`: Builds the current SIMPL+ file
 * `shift+F12`: Re-Builds the current SIMPL+ file
+
+
+## Contributing
+
+We welcome contributions! Please read `CONTRIBUTING.md` for setup, coding standards, testing guidance, and the pull request workflow.
+
+- Start here: see `CONTRIBUTING.md` in the repo root
+- Open focused PRs with clear descriptions and testing notes
+
+## Development Scripts
+
+Common commands to build, test, and package the extension:
+
+- `npm run build`: Type-check and bundle the extension
+- `npm run watch`: Rebuild on file changes
+- `npm test`: Run extension tests
+- `npm run lint`: Lint the codebase
+- `npm run package`: Create a `.vsix` package for installation
+
+Tip: Press `F5` in VS Code to launch an Extension Development Host and debug the extension.

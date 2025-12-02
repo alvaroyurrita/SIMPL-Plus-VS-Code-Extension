@@ -1,6 +1,6 @@
 {
-    "crestron-splus.braceLine": true,
-    "crestron-splus.insertSpaces": false,
-    "crestron-splus.indentSize": 2,
-    "crestron-splus.keywordCase": "UPPERCASE"
+    "simpl-plus.braceLine": false,
+    "simpl-plus.insertSpaces": false,
+    "simpl-plus.indentSize": 2,
+    "simpl-plus.keywordCase": "Unchanged"
 }

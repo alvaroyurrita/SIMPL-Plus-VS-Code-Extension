@@ -18,7 +18,7 @@ suite("Formatting File", function () {
     //@ts-ignore
     const formattedDocumentPath = vscode.Uri.joinPath(currentWorkspace[0].uri, "formattedFileK&M.usp");
     const expectedFormattedText = (await vscode.workspace.fs.readFile(formattedDocumentPath)).toLocaleString();
-    const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+    const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
     await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
     await simplConfig.update("braceLine", false, vscode.ConfigurationTarget.Workspace);
     await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
@@ -36,7 +36,7 @@ suite("Formatting File", function () {
     //@ts-ignore
     const formattedDocumentPath = vscode.Uri.joinPath(currentWorkspace[0].uri, "formattedFileAllman.usp");
     const expectedFormattedText = (await vscode.workspace.fs.readFile(formattedDocumentPath)).toLocaleString();
-    const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+    const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
     await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
     await simplConfig.update("braceLine", true, vscode.ConfigurationTarget.Workspace);
     await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
@@ -134,7 +134,7 @@ suite("Formatting Comments", function () {
     ;
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("braceLine", false, vscode.ConfigurationTarget.Workspace);
@@ -180,7 +180,7 @@ suite("Formatting Text New line before curly bracket (allman style) with tabs", 
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
       console.log(`>>>>>>>>>>>>------${textToFormat.name}-----------<<<<<<<<<<<<<<<`);
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("braceLine", true, vscode.ConfigurationTarget.Workspace);
@@ -210,7 +210,7 @@ suite("Formatting Text New line before curly bracket (allman style) with 2 space
   }];
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", true, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("indentSize", 2, vscode.ConfigurationTarget.Workspace);
@@ -251,7 +251,7 @@ suite("Formatting Text Same line before curly bracket (K&R style)", function () 
   }];
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("braceLine", false, vscode.ConfigurationTarget.Workspace);
@@ -287,7 +287,7 @@ suite("Formatting Directives", function () {
   ];
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "lowercase", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("braceLine", false, vscode.ConfigurationTarget.Workspace);
@@ -358,7 +358,7 @@ suite("One statement expressions", function () {
   ];
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("braceLine", true, vscode.ConfigurationTarget.Workspace);
@@ -429,7 +429,7 @@ suite("One statement expressions with inline comments", function () {
   ];
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("braceLine", true, vscode.ConfigurationTarget.Workspace);
@@ -474,7 +474,7 @@ suite("Formatting expressions", function () {
   },];
   formattingTests.forEach(function (textToFormat) {
     test(textToFormat.name, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "UPPERCASE", vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("insertSpaces", false, vscode.ConfigurationTarget.Workspace);
       await simplConfig.update("braceLine", false, vscode.ConfigurationTarget.Workspace);
@@ -504,7 +504,7 @@ suite("Formatting Input Output Directives", function () {
   }];
   directiveTests.forEach(function (unformattedText) {
     test(`${unformattedText.directive} one line with start spaces, trims spaces`, async () => {
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "Unchanged", vscode.ConfigurationTarget.Workspace);
       await OpenAndShowSPlusDocument(`   ${unformattedText.directive} variable1, variable2;`);
       await vscode.commands.executeCommand('editor.action.formatDocument');
@@ -514,11 +514,11 @@ suite("Formatting Input Output Directives", function () {
     });
     test(`${unformattedText.directive} multiple line with start spaces, trims spaces`, async () => {
       const document = await vscode.workspace.openTextDocument({
-        language: "crestron-splus",
+        language: "simpl-plus",
         content: `   ${unformattedText.directive} variable1,\r\n\t variable2;`,
       });
       await vscode.window.showTextDocument(document);
-      const simplConfig = vscode.workspace.getConfiguration("crestron-splus");
+      const simplConfig = vscode.workspace.getConfiguration("simpl-plus");
       await simplConfig.update("keywordCase", "Unchanged", vscode.ConfigurationTarget.Workspace);
       await vscode.commands.executeCommand('editor.action.formatDocument');
       const newFormattedText = document.getText();

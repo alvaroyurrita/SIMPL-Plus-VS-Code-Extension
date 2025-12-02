@@ -3,7 +3,7 @@
 ## 1.0.0
 *  Complete language syntax highlighting for SIMPL+ files and API files
 *  Document formatting with
-    *   Indentation
+    *   Indentation (tabs or spaces (Configurable))
     *   Capitalization for keywords with options for
         *   lowercase
         *   UPPERCASE
